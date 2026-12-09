@@ -194,6 +194,8 @@ def test_team_museum_and_instructor_linkedin_cards() -> None:
     # Verify navbar button order: Theme -> Background music -> DEPI GitHub repo, with soundToggle removed
     assert 'id="ringChargePct"' in home_html
     assert 'id="soundToggle"' not in home_html
+    assert "id-card-self" not in home_html
+    assert home_html.count("Team Leader</span>") == 2
     idx_theme = home_html.index('id="themeToggle"')
     idx_music = home_html.index('id="ambienceToggle"')
     idx_repo = home_html.index('class="icon-button header-github"')

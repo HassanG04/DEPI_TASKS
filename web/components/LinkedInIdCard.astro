@@ -12,7 +12,7 @@ const { person, current = false, standalone = false } = Astro.props;
 ---
 
 <a
-  class={`profile-id-card is-linked ${person.isMe ? 'is-me' : ''} ${current ? 'is-current-profile' : ''} ${standalone ? 'is-standalone' : ''}`}
+  class={`profile-id-card is-linked ${person.isMe ? 'is-me' : ''} ${person.isTeamLeader ? 'is-leader' : ''} ${current ? 'is-current-profile' : ''} ${standalone ? 'is-standalone' : ''}`}
   href={person.linkedin}
   target="_blank"
   rel="noopener noreferrer"
@@ -20,7 +20,7 @@ const { person, current = false, standalone = false } = Astro.props;
 >
   <span class="id-card-topbar">
     <span class="id-card-chip"><Icon name="linkedin" size={14} class="li-mark" /> LinkedIn ID</span>
-    {person.isMe && <span class="id-card-self">Author</span>}
+    {person.isTeamLeader && <span class="id-card-leader">Team Leader</span>}
   </span>
 
   <span class="profile-id-avatar">

@@ -118,6 +118,7 @@ export interface ProfileIdCard {
   projectPartLabel: string;
   projectPart: string;
   isMe?: boolean;
+  isTeamLeader?: boolean;
 }
 
 export const capstone = {
@@ -249,12 +250,13 @@ export const capstone = {
       initials: 'SU',
       image: '/team/shahd-usama.webp',
       linkedin: 'https://www.linkedin.com/in/shahd-usama-539815194/',
-      linkedinHeadline: 'AI & Data Engineering Trainee · DEPI Round 5',
+      linkedinHeadline: 'Team Leader (NVIP) · AI & Data Engineering · DEPI Round 5',
       linkedinBio:
         'DEPI Microsoft Data Engineering trainee working across NLP, semantic retrieval, evidence-grounded language systems, and data workflows.',
       projectPartLabel: 'Part in NVIP',
       projectPart:
-        'Built the Ask NVIP Research RAG system — lexical + MiniLM retrieval, cross-encoder re-ranking, FLAN-T5 grounded answering, and citation evaluation.',
+        'Team Leader of NVIP — led the five-person capstone team and built the Ask NVIP Research RAG system (lexical + MiniLM retrieval, cross-encoder re-ranking, FLAN-T5 grounded answering, and citation evaluation).',
+      isTeamLeader: true,
     },
   ] satisfies ProfileIdCard[],
 };
@@ -285,6 +287,7 @@ export const museumCollab = {
       projectPartLabel: 'Part in Udjat',
       projectPart:
         'Team Leader of the Udjat DEPI museum platform — led the team, Databricks Medallion pipeline, visual themes, and cultural dataset curation.',
+      isTeamLeader: true,
     },
     {
       id: 'hassan-udjat',

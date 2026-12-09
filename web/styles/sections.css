@@ -2206,12 +2206,6 @@ html[data-theme='light'] .profile-id-back {
   color: #dbeafe;
 }
 
-.profile-id-card.is-me .id-card-self {
-  background: #1d4ed8;
-  border-color: rgba(147, 197, 253, 0.55);
-  color: #ffffff;
-}
-
 .profile-id-card.is-me .profile-id-avatar {
   border-color: #3b82f6;
   box-shadow: 0 0 28px rgba(37, 99, 235, 0.52);
@@ -2233,6 +2227,84 @@ html[data-theme='light'] .profile-id-back {
   border-color: #93c5fd;
 }
 
+/* Team Leader LinkedIn ID card: sleek Black in Dark Mode, crisp White in Light Mode */
+.profile-id-card.is-leader {
+  --profile-rgb: 228, 228, 231;
+  border-color: rgba(228, 228, 231, 0.4);
+  background: linear-gradient(170deg, #16161b 0%, #09090c 48%, #020203 100%);
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #f4f4f5;
+}
+
+.profile-id-card.is-leader:hover,
+.profile-id-card.is-leader:focus-visible {
+  border-color: #ffffff;
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.85), 0 0 26px rgba(255, 255, 255, 0.12);
+}
+
+.profile-id-card.is-leader .id-card-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #e4e4e7;
+}
+
+.profile-id-card.is-leader .li-mark {
+  color: #ffffff;
+}
+
+.profile-id-card.is-leader .id-card-leader {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #09090b;
+}
+
+.profile-id-card.is-leader .profile-id-avatar {
+  border-color: rgba(244, 244, 245, 0.85);
+  box-shadow: 0 0 26px rgba(255, 255, 255, 0.22);
+  background: linear-gradient(145deg, #27272a, #09090b);
+}
+
+.profile-id-card.is-leader .profile-id-name {
+  color: #ffffff;
+}
+
+.profile-id-card.is-leader .profile-id-headline {
+  color: #d4d4d8;
+}
+
+.profile-id-card.is-leader .profile-id-bio {
+  color: #d4d4d8;
+}
+
+.profile-id-card.is-leader .profile-id-part {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.profile-id-card.is-leader .part-label {
+  color: #e4e4e7;
+}
+
+.profile-id-card.is-leader .part-text {
+  color: #f4f4f5;
+}
+
+.profile-id-card.is-leader .profile-id-action {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.profile-id-card.is-leader:hover .profile-id-action {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #09090b;
+}
+
+.profile-id-card.is-leader:hover .profile-id-action .li-mark {
+  color: #09090b;
+}
+
 .li-mark {
   color: #38bdf8;
   border-radius: 2px;
@@ -2242,11 +2314,11 @@ html[data-theme='light'] .profile-id-back {
   color: #60a5fa;
 }
 
-html[data-theme='light'] .profile-id-card:not(.is-me) .li-mark {
+html[data-theme='light'] .profile-id-card:not(.is-me):not(.is-leader) .li-mark {
   color: #0a66c2;
 }
 
-html[data-theme='light'] .profile-id-card:not(.is-me):hover .profile-id-action .li-mark {
+html[data-theme='light'] .profile-id-card:not(.is-me):not(.is-leader):hover .profile-id-action .li-mark {
   color: #ffffff;
 }
 
@@ -2258,7 +2330,7 @@ html[data-theme='light'] .profile-id-card:not(.is-me):hover .profile-id-action .
   border-radius: inherit;
   background: radial-gradient(
     circle at var(--profile-light-x, 50%) var(--profile-light-y, 30%),
-    rgba(56, 157, 239, 0.32),
+    rgba(var(--profile-rgb, 56, 157, 239), 0.28),
     transparent 64%
   );
   opacity: 0.45;
@@ -2300,17 +2372,18 @@ html[data-theme='light'] .profile-id-card:not(.is-me):hover .profile-id-action .
   text-transform: uppercase;
 }
 
-.id-card-self {
+.id-card-leader {
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.2);
-  border: 1px solid rgba(125, 211, 252, 0.5);
-  color: #e0f2fe;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  color: #09090b;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .profile-id-avatar {
@@ -2428,17 +2501,93 @@ html[data-theme='light'] .profile-id-card:not(.is-me):hover .profile-id-action .
   transform: translate(2px, -2px);
 }
 
-/* Light-theme LinkedIn blue ID card styling + CYAN for Hassan's card */
-html[data-theme='light'] .profile-id-card:not(.is-me) {
+/* Light-theme LinkedIn blue ID card styling + CYAN for Hassan + WHITE for Team Leaders */
+html[data-theme='light'] .profile-id-card:not(.is-me):not(.is-leader) {
   background: linear-gradient(170deg, #e8f3ff 0%, #f8fbff 36%, #ffffff 100%);
   border-color: rgba(10, 102, 194, 0.34);
   color: #0f2540;
   box-shadow: 0 16px 36px rgba(10, 102, 194, 0.14);
 }
 
-html[data-theme='light'] .profile-id-card:not(.is-me):hover {
+html[data-theme='light'] .profile-id-card:not(.is-me):not(.is-leader):hover {
   border-color: #0a66c2;
   box-shadow: 0 22px 46px rgba(10, 102, 194, 0.22);
+}
+
+html[data-theme='light'] .profile-id-card.is-leader {
+  --profile-rgb: 113, 113, 122;
+  background: linear-gradient(170deg, #ffffff 0%, #fafafa 62%, #f4f4f5 100%);
+  border-color: rgba(24, 24, 27, 0.28);
+  color: #18181b;
+  box-shadow: 0 18px 42px rgba(9, 9, 11, 0.11), inset 0 1px 0 #ffffff;
+}
+
+html[data-theme='light'] .profile-id-card.is-leader:hover,
+html[data-theme='light'] .profile-id-card.is-leader:focus-visible {
+  border-color: #09090b;
+  box-shadow: 0 24px 52px rgba(9, 9, 11, 0.18);
+}
+
+html[data-theme='light'] .profile-id-card.is-leader .id-card-chip {
+  background: rgba(24, 24, 27, 0.06);
+  border-color: rgba(24, 24, 27, 0.2);
+  color: #18181b;
+}
+
+html[data-theme='light'] .profile-id-card.is-leader .li-mark {
+  color: #09090b;
+}
+
+html[data-theme='light'] .profile-id-card.is-leader .id-card-leader {
+  background: #09090b;
+  border-color: #09090b;
+  color: #ffffff;
+}
+
+html[data-theme='light'] .profile-id-card.is-leader .profile-id-avatar {
+  border-color: #18181b;
+  box-shadow: 0 8px 22px rgba(9, 9, 11, 0.16);
+}
+
+html[data-theme='light'] .profile-id-card.is-leader .profile-id-name {
+  color: #09090b;
+}
+
+html[data-theme='light'] .profile-id-card.is-leader .profile-id-headline {
+  color: #3f3f46;
+}
+
+html[data-theme='light'] .profile-id-card.is-leader .profile-id-bio {
+  color: #3f3f46;
+}
+
+html[data-theme='light'] .profile-id-card.is-leader .profile-id-part {
+  background: rgba(24, 24, 27, 0.045);
+  border-color: rgba(24, 24, 27, 0.16);
+}
+
+html[data-theme='light'] .profile-id-card.is-leader .part-label {
+  color: #18181b;
+}
+
+html[data-theme='light'] .profile-id-card.is-leader .part-text {
+  color: #27272a;
+}
+
+html[data-theme='light'] .profile-id-card.is-leader .profile-id-action {
+  background: rgba(24, 24, 27, 0.06);
+  border-color: rgba(24, 24, 27, 0.22);
+  color: #09090b;
+}
+
+html[data-theme='light'] .profile-id-card.is-leader:hover .profile-id-action {
+  background: #09090b;
+  border-color: #09090b;
+  color: #ffffff;
+}
+
+html[data-theme='light'] .profile-id-card.is-leader:hover .profile-id-action .li-mark {
+  color: #ffffff;
 }
 
 html[data-theme='light'] .profile-id-card.is-me {
@@ -2458,12 +2607,6 @@ html[data-theme='light'] .profile-id-card.is-me .id-card-chip {
   background: rgba(6, 182, 212, 0.16);
   border-color: rgba(8, 145, 178, 0.34);
   color: #0e7490;
-}
-
-html[data-theme='light'] .profile-id-card.is-me .id-card-self {
-  background: #0891b2;
-  border-color: #0891b2;
-  color: #ffffff;
 }
 
 html[data-theme='light'] .profile-id-card.is-me .profile-id-avatar {
@@ -2516,44 +2659,44 @@ html[data-theme='light'] .profile-id-card.is-me:hover .profile-id-action .li-mar
   color: #ffffff;
 }
 
-html[data-theme='light'] .profile-id-card:not(.is-me) .id-card-chip {
+html[data-theme='light'] .profile-id-card:not(.is-me):not(.is-leader) .id-card-chip {
   background: rgba(10, 102, 194, 0.11);
   border-color: rgba(10, 102, 194, 0.26);
   color: #0a66c2;
 }
 
-html[data-theme='light'] .profile-id-card:not(.is-me) .profile-id-name {
+html[data-theme='light'] .profile-id-card:not(.is-me):not(.is-leader) .profile-id-name {
   color: #0a1f38;
 }
 
-html[data-theme='light'] .profile-id-card:not(.is-me) .profile-id-headline {
+html[data-theme='light'] .profile-id-card:not(.is-me):not(.is-leader) .profile-id-headline {
   color: #0a66c2;
 }
 
-html[data-theme='light'] .profile-id-card:not(.is-me) .profile-id-bio {
+html[data-theme='light'] .profile-id-card:not(.is-me):not(.is-leader) .profile-id-bio {
   color: #36506e;
 }
 
-html[data-theme='light'] .profile-id-card:not(.is-me) .profile-id-part {
+html[data-theme='light'] .profile-id-card:not(.is-me):not(.is-leader) .profile-id-part {
   background: rgba(10, 102, 194, 0.07);
   border-color: rgba(10, 102, 194, 0.22);
 }
 
-html[data-theme='light'] .profile-id-card:not(.is-me) .part-label {
+html[data-theme='light'] .profile-id-card:not(.is-me):not(.is-leader) .part-label {
   color: #0a66c2;
 }
 
-html[data-theme='light'] .profile-id-card:not(.is-me) .part-text {
+html[data-theme='light'] .profile-id-card:not(.is-me):not(.is-leader) .part-text {
   color: #163150;
 }
 
-html[data-theme='light'] .profile-id-card:not(.is-me) .profile-id-action {
+html[data-theme='light'] .profile-id-card:not(.is-me):not(.is-leader) .profile-id-action {
   background: rgba(10, 102, 194, 0.1);
   border-color: rgba(10, 102, 194, 0.28);
   color: #0a66c2;
 }
 
-html[data-theme='light'] .profile-id-card:not(.is-me):hover .profile-id-action {
+html[data-theme='light'] .profile-id-card:not(.is-me):not(.is-leader):hover .profile-id-action {
   background: #0a66c2;
   color: #ffffff;
 }

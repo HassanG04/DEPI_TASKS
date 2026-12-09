@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { site, capstoneLinks } from '../data/site';
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>{site.brandName}</strong>
+      <p>{site.track} · {site.round} · {site.group} · Completed {year}. Built with Astro and deployed on Vercel.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#curriculum">Curriculum</a>
+      <a href="/capstone">Capstone</a>
+      <a href="/#projects">Projects</a>
+      <a href={capstoneLinks.repo} target="_blank" rel="noopener noreferrer">NVIP repo <Icon name="external" size={14} /></a>
+      <a href={site.repo} target="_blank" rel="noopener noreferrer">DEPI repo <Icon name="external" size={14} /></a>
+      <a href="#main" class="to-top">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>

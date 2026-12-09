@@ -1,0 +1,124 @@
+---
+import Icon from './Icon.astro';
+import DepiLogo from './DepiLogo.astro';
+import { site, phases } from '../data/site';
+
+const lines: { words: string[]; em?: boolean }[] = [
+  { words: ['Ten', 'modules.'] },
+  { words: ['One', 'capstone.'] },
+  { words: ['Engineered', 'data', 'systems.'], em: true },
+];
+let wordIndex = 0;
+
+const total = 11;
+const radius = 92;
+const circumference = 2 * Math.PI * radius;
+const ticks = Array.from({ length: total }, (_, i) => {
+  const angle = (i / total) * Math.PI * 2 - Math.PI / 2;
+  return { x: 110 + Math.cos(angle) * radius, y: 110 + Math.sin(angle) * radius, i };
+});
+---
+
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow hero-eyebrow intro" style="--i:0">
+      <span aria-hidden="true"></span>{site.program} · {site.track} · {site.round}
+    </p>
+    <h1 id="hero-title" class="hero-title">
+      {
+        lines.map((line) => (
+          <span class={`line ${line.em ? 'line-em' : ''}`}>
+            {line.words.map((word) => (
+              <span class="word-mask">
+                <span class="word" style={`--i:${wordIndex++}`}>{word}</span>
+              </span>
+            ))}
+          </span>
+        ))
+      }
+    </h1>
+    <p class="hero-lead intro" style="--i:8">
+      A completed track, documented with the code, pipelines and cloud deployment behind every skill. It runs from Python
+      foundations to a capstone platform live on Microsoft Azure.
+    </p>
+    <div class="hero-actions intro" style="--i:9">
+      <a class="button button-primary magnetic" href="#curriculum">
+        <span>Explore the curriculum</span><Icon name="arrow" size={18} />
+      </a>
+      <a class="button button-ghost magnetic" href="/capstone">
+        <span>View the capstone</span><Icon name="orbit" size={18} />
+      </a>
+    </div>
+    <ul class="hero-meta intro" style="--i:10" aria-label="Programme details">
+      <li><Icon name="users" size={15} /> {site.group}</li>
+      <li><Icon name="award" size={15} /> {site.instructor}</li>
+      <li><Icon name="cloud" size={15} /> Microsoft track</li>
+    </ul>
+  </div>
+
+  <div class="hero-visual intro" style="--i:6">
+    <div
+      class="ring-card glass spot"
+      id="ringCard"
+      role="button"
+      tabindex="0"
+      title="Click to replay track charge-up"
+      aria-label="DEPI Round 5 track complete ring — click to replay charge-up animation and sound"
+    >
+      <canvas class="burst-canvas" id="burstCanvas" aria-hidden="true"></canvas>
+      <div class="ring-depi-header">
+        <DepiLogo size={42} class="ring-depi-logo" />
+        <div>
+          <strong>DEPI · {site.round}</strong>
+          <small>{site.track}</small>
+        </div>
+      </div>
+      <div class="ring-wrap">
+        <svg class="progress-ring" viewBox="0 0 220 220" role="img" aria-label="All track phases complete">
+          <defs>
+            <linearGradient id="ringGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--primary-strong)" />
+              <stop offset=".55" stop-color="var(--accent)" />
+              <stop offset="1" stop-color="var(--accent-hot)" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="110" cy="110" r={radius} />
+          <circle
+            class="ring-fill"
+            id="ringFill"
+            cx="110"
+            cy="110"
+            r={radius}
+            stroke-dasharray={circumference.toFixed(2)}
+            stroke-dashoffset="0"
+            data-circumference={circumference.toFixed(2)}
+          />
+          {ticks.map((t) => <circle class="ring-tick" cx={t.x.toFixed(2)} cy={t.y.toFixed(2)} r="4.5" data-tick={t.i} />)}
+        </svg>
+        <div class="ring-center">
+          <div class="ring-center-stage">
+            <span class="ring-charge-pct" id="ringChargePct" aria-hidden="true">0%</span>
+            <span class="ring-check-icon" id="ringCheckIcon" aria-hidden="true"><Icon name="check" size={44} /></span>
+          </div>
+          <span class="ring-label" id="ringLabel">All phases done</span>
+        </div>
+      </div>
+      <p class="complete-badge" id="completeBadge"><Icon name="check" size={16} /> Track complete</p>
+      <ol class="phase-checklist">
+        {
+          phases.map((phase) => (
+            <li>
+              <span class="check">
+                <Icon name="check" size={13} />
+              </span>
+              {phase.title}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div class="orbit-deco" aria-hidden="true"><span></span></div>
+  </div>
+
+  <a class="scroll-cue" href="#curriculum" aria-label="Scroll to curriculum"><span></span></a>
+</section>

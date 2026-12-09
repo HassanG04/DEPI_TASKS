@@ -1,0 +1,311 @@
+/* ==========================================================================
+   Base Reset, Typography, Backdrop & Accessibility
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header) + 28px);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.36);
+  color: var(--text-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-hot);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 1200;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Reading progress bar */
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 1100;
+  pointer-events: none;
+}
+
+.reading-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--grad-ring);
+  box-shadow: 0 0 14px rgba(192, 132, 252, 0.65);
+  transform-origin: left center;
+}
+
+/* Ambient purple aurora + grid + constellation canvas */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aurora {
+  position: absolute;
+  inset: -15%;
+  filter: blur(88px);
+  opacity: 0.62;
+  transition: opacity 0.4s ease;
+}
+
+html[data-theme='light'] .aurora {
+  opacity: 0.34;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.aurora-blob.a1 {
+  width: min(62vw, 760px);
+  height: min(62vw, 760px);
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.52), transparent 68%);
+  animation: auroraDrift1 22s ease-in-out infinite alternate;
+}
+
+.aurora-blob.a2 {
+  width: min(54vw, 680px);
+  height: min(54vw, 680px);
+  top: 18%;
+  right: -12%;
+  background: radial-gradient(circle, rgba(192, 38, 211, 0.36), transparent 70%);
+  animation: auroraDrift2 26s ease-in-out infinite alternate;
+}
+
+.aurora-blob.a3 {
+  width: min(48vw, 600px);
+  height: min(48vw, 600px);
+  bottom: -18%;
+  left: 28%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.32), transparent 72%);
+  animation: auroraDrift3 30s ease-in-out infinite alternate;
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, #000 30%, transparent 100%);
+}
+
+html[data-theme='light'] .grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(109, 40, 217, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(109, 40, 217, 0.055) 1px, transparent 1px);
+}
+
+#particleCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.72;
+}
+
+html[data-theme='light'] #particleCanvas {
+  opacity: 0.48;
+}
+
+/* Random Chicken Invaders starfighter flyby across the cosmic sky */
+.ci-flyby-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ci-ship {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.55));
+}
+
+.ci-ship-inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ci-ship-svg {
+  position: relative;
+  z-index: 2;
+}
+
+.ci-thrusters {
+  position: absolute;
+  left: -18px;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  z-index: 1;
+}
+
+.ci-flame {
+  position: absolute;
+  right: 0;
+  width: 28px;
+  height: 7px;
+  border-radius: 999px 0 0 999px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0), #38bdf8 46%, #fde047 82%, #ffffff 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.85), 0 0 6px rgba(253, 224, 71, 0.9);
+  transform-origin: right center;
+  animation: ciFlameFlicker 0.14s ease-in-out infinite alternate;
+}
+
+.ci-flame.f-top {
+  top: 17px;
+}
+
+.ci-flame.f-bot {
+  bottom: 17px;
+  animation-delay: -0.07s;
+}
+
+.ci-ion-bolt {
+  position: absolute;
+  width: 20px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.1), #34d399 55%, #ecfdf5 100%);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.95);
+  will-change: left, top, opacity;
+}
+
+@keyframes ciFlameFlicker {
+  from {
+    transform: scaleX(0.76) scaleY(0.88);
+    opacity: 0.82;
+  }
+  to {
+    transform: scaleX(1.22) scaleY(1.1);
+    opacity: 1;
+  }
+}
+
+/* Section container */
+.section {
+  width: min(var(--container), calc(100% - clamp(32px, 6vw, 80px)));
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 112px) 0;
+}
+
+.icon {
+  flex-shrink: 0;
+}

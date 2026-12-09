@@ -1,0 +1,47 @@
+---
+interface Props {
+  file: string;
+  lang: string;
+  body: string;
+}
+const { file, lang, body } = Astro.props;
+
+// Tiny, dependency-free highlighter for the three snippet languages on the site.
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const highlight = (src: string, language: string) => {
+  let html = escape(src.trimEnd());
+  if (language === 'sql') {
+    html = html.replace(
+      /\b(WITH|AS|SELECT|FROM|WHERE|ORDER BY|OVER|DESC|AND|JOIN|ON|INNER|RETURN|CREATE|FUNCTION)\b/g,
+      '<span class="tok-key">$1</span>',
+    );
+    html = html.replace(/\b(RANK)\(\)/g, '<span class="tok-fn">$1()</span>');
+    html = html.replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>');
+  } else if (language === 'json') {
+    html = html.replace(/"([^"]+)":/g, '<span class="tok-key">"$1"</span>:');
+    html = html.replace(/: "([^"]*)"/g, ': <span class="tok-str">"$1"</span>');
+    html = html.replace(/: (\d+(?:\.\d+)?)/g, ': <span class="tok-num">$1</span>');
+  } else if (language === 'bash') {
+    html = html
+      .split('\n')
+      .map((line) =>
+        line.startsWith('$')
+          ? `<span class="tok-prompt">$</span>${line.slice(1)}`
+          : line.startsWith('✓')
+            ? `<span class="tok-ok">✓</span><span class="tok-dim">${line.slice(1)}</span>`
+            : line,
+      )
+      .join('\n');
+  }
+  return html;
+};
+---
+
+<div class="code-window">
+  <div class="code-head">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <small>{file}</small>
+    <span class="lang">{lang}</span>
+  </div>
+  <pre><code set:html={highlight(body, lang)} /></pre>
+</div>

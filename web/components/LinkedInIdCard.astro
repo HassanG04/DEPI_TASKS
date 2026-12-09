@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import type { ProfileIdCard } from '../data/site';
+
+interface Props {
+  person: ProfileIdCard;
+  current?: boolean;
+  standalone?: boolean;
+}
+
+const { person, current = false, standalone = false } = Astro.props;
+---
+
+<a
+  class={`profile-id-card is-linked ${person.isMe ? 'is-me' : ''} ${current ? 'is-current-profile' : ''} ${standalone ? 'is-standalone' : ''}`}
+  href={person.linkedin}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={`Open ${person.name}'s LinkedIn profile`}
+>
+  <span class="id-card-topbar">
+    <span class="id-card-chip"><Icon name="linkedin" size={14} class="li-mark" /> LinkedIn ID</span>
+    {person.isMe && <span class="id-card-self">Author</span>}
+  </span>
+
+  <span class="profile-id-avatar">
+    {
+      person.image ? (
+        <img src={person.image} alt={person.name} width="160" height="160" />
+      ) : (
+        <span class="avatar-initials" aria-hidden="true">{person.initials}</span>
+      )
+    }
+  </span>
+
+  <span class="profile-id-heading">
+    <strong class="profile-id-name">{person.name}</strong>
+    <span class="profile-id-headline">{person.linkedinHeadline}</span>
+  </span>
+
+  <span class="profile-id-bio">{person.linkedinBio}</span>
+
+  <span class="profile-id-part">
+    <span class="part-label">{person.projectPartLabel}</span>
+    <span class="part-text">{person.projectPart}</span>
+  </span>
+
+  <span class="profile-id-action">
+    <Icon name="linkedin" size={16} class="li-mark" />
+    <span>View LinkedIn profile</span>
+    <Icon name="external" size={13} class="action-ext" />
+  </span>
+</a>

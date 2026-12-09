@@ -1,0 +1,16 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  align?: 'left' | 'center';
+  id?: string;
+}
+const { eyebrow, title, lead, align = 'left', id } = Astro.props;
+---
+
+<div class={`section-heading align-${align} reveal`}>
+  <p class="eyebrow"><span aria-hidden="true"></span>{eyebrow}</p>
+  <h2 id={id} set:html={title} />
+  {lead && <p class="section-lead">{lead}</p>}
+</div>

@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: '/#curriculum', label: 'Curriculum', section: 'curriculum' },
+  { href: '/capstone', label: 'Capstone', section: 'capstone' },
+  { href: '/#projects', label: 'Projects', section: 'projects' },
+  { href: '/#thanks', label: 'Thanks', section: 'thanks' },
+  { href: '/#evidence', label: 'Evidence', section: 'evidence' },
+];
+const isCurrent = (href: string) => href === path || (href !== '/' && !href.includes('#') && path.startsWith(href));
+---
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="/" aria-label={`${site.brandName}: home`}>
+    <span class="brand-mark">
+      <img src="/images/nav-icon.webp" alt="" width="40" height="40" />
+    </span>
+    <span class="brand-text">
+      <strong>{site.brandName}</strong>
+      <small>Data Engineering · Complete</small>
+    </span>
+  </a>
+
+  <nav id="siteNav" class="site-nav" aria-label="Primary">
+    <span class="nav-pill" aria-hidden="true"></span>
+    {
+      links.map((link) => (
+        <a href={link.href} data-section={link.section} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="header-actions">
+    <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch theme">
+      <Icon name="sun" size={18} class="icon-sun" />
+      <Icon name="moon" size={18} class="icon-moon" />
+    </button>
+    <button class="icon-button ambience-toggle" id="ambienceToggle" type="button" aria-pressed="true" aria-label="Mute background music" title="Background music">
+      <Icon name="music" size={18} class="icon-ambience-on" />
+      <Icon name="music-off" size={18} class="icon-ambience-off" />
+    </button>
+    <a class="icon-button header-github" href={site.repo} target="_blank" rel="noopener noreferrer" aria-label="DEPI GitHub repository (opens in new tab)" title="DEPI GitHub repository">
+      <Icon name="github" size={18} />
+    </a>
+    <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>

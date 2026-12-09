@@ -4,8 +4,11 @@
 .pytest_cache
 .ruff_cache
 .venv
+.astro
+node_modules
+dist
 __pycache__
 *.pyc
 data/processed
-tests
+/images
 PDF

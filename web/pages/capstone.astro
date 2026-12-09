@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import MedallionFlow from '../components/MedallionFlow.astro';
+import TeamFlipDeck from '../components/TeamFlipDeck.astro';
+import banner from '../assets/nvip-banner.png';
+import { capstone, capstoneLinks, site } from '../data/site';
+
+const modules = (await getCollection('modules'))
+  .filter((m) => m.data.phase !== 'capstone')
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Capstone: NVIP"
+  description="NASA Visual Intelligence Platform: Hassan Gebril's DEPI capstone. Medallion data engineering, Azure SQL, ONNX and RAG services, and CI/CD to Azure App Service."
+>
+  <section class="cap-hero" id="top">
+    <div class="cap-hero-media" aria-hidden="true" data-parallax>
+      <Image src={banner} alt="" widths={[900, 1600, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="cap-hero-inner">
+      <nav class="breadcrumb intro" style="--i:0" aria-label="Breadcrumb">
+        <a href="/#curriculum"><Icon name="arrow-left" size={15} /> Curriculum</a>
+        <span aria-hidden="true">/</span><span>Capstone</span>
+      </nav>
+      <p class="eyebrow intro" style="--i:1"><span aria-hidden="true"></span>{site.program} · {site.track} · {site.group}</p>
+      <h1 class="detail-title cap-title" transition:name="title-capstone">
+        {capstone.fullName}
+      </h1>
+      <p class="cap-tagline intro" style="--i:3">{capstone.tagline}</p>
+      <p class="detail-lead intro" style="--i:4">{capstone.summary}</p>
+      <div class="hero-actions intro" style="--i:5">
+        <a class="button button-primary magnetic" href={capstoneLinks.live} target="_blank" rel="noopener noreferrer"><span>Open the live platform</span><Icon name="external" size={16} /></a>
+        <a class="button button-ghost magnetic" href={capstoneLinks.repo} target="_blank" rel="noopener noreferrer"><Icon name="github" size={18} /><span>Source on GitHub</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="role" aria-labelledby="role-title">
+    <div class="role-grid">
+      <SectionHeading id="role-title" eyebrow="My role" title={capstone.role.title.replace('integration lead', '<em>integration lead</em>')} lead="NVIP was a five-person team project. These are the parts I owned or led." />
+      <ol class="role-list">
+        {
+          capstone.role.points.map((p, i) => (
+            <li class="glass spot reveal" style={`--d:${i * 80}ms`}>
+              <span class="module-icon sm"><Icon name="check" size={16} /></span>
+              <p>{p}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="workspaces" aria-labelledby="ws-title">
+    <SectionHeading id="ws-title" eyebrow="The platform" title="Four <em>workspaces</em>, one evidence trail." />
+    <div class="workspace-grid">
+      {
+        capstone.workspaces.map((w, i) => (
+          <article class="workspace-card glass spot reveal" style={`--d:${i * 80}ms`} data-tilt>
+            <span class="module-icon"><Icon name={w.icon} size={20} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" id="pipeline" aria-labelledby="pipe-title">
+    <SectionHeading id="pipe-title" eyebrow="Behind the data" title="Bronze → Silver → <em>Gold</em>." lead="Each domain is preserved, validated, then shaped for a named consumer. Units and lineage stay explicit at every layer." />
+    <div class="reveal"><MedallionFlow /></div>
+    <div class="layer-cards">
+      {
+        capstone.medallion.map((l, i) => (
+          <article class={`layer-card glass reveal layer-card-${l.layer.toLowerCase()}`} style={`--d:${i * 90}ms`}>
+            <h3>{l.layer}</h3>
+            <p>{l.text}</p>
+          </article>
+        ))
+      }
+    </div>
+    <figure class="diagram glass reveal">
+      <img src="/capstone/data-engineering-pipeline.svg" alt="Domain-specific Bronze and Silver preparation, release products and consumers" width="1200" height="679" />
+      <figcaption>Domain-specific preparation and release products (from the NVIP documentation).</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="intelligence" aria-labelledby="ai-title">
+    <SectionHeading id="ai-title" eyebrow="Behind the intelligence" title="Models reported <em>honestly</em>." lead="Every metric is tied to a named evaluation population. Transit scores are uncalibrated margins, and water change stays inconclusive." />
+    <div class="evidence-wrap glass reveal">
+      <table class="evidence-table">
+        <thead><tr><th scope="col">System</th><th scope="col">Evaluation population</th><th scope="col">Measured result</th></tr></thead>
+        <tbody>
+          {
+            capstone.models.map((m) => (
+              <tr>
+                <th scope="row">{m.system}</th>
+                <td>{m.population}</td>
+                <td class="mono">{m.result}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <figure class="diagram glass reveal">
+      <img src="/capstone/ai-nlp-architecture.svg" alt="Transit, satellite change, research retrieval and priority processing architecture" width="1200" height="679" />
+      <figcaption>Ask NVIP combines lexical and MiniLM retrieval, a cross-encoder and a pinned FLAN-T5 reader, with evidence checks that cite or abstain.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="stack" aria-labelledby="stack-title">
+    <SectionHeading id="stack-title" eyebrow="Behind the platform" title="Azure-hosted, <em>identity-secured</em>." />
+    <div class="stack-grid">
+      <ul class="stack-list">
+        {
+          capstone.stack.map((s, i) => (
+            <li class="glass reveal" style={`--d:${i * 60}ms`}>
+              <strong>{s.layer}</strong>
+              <span>{s.tech}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <figure class="diagram glass reveal">
+        <img src="/capstone/system-architecture.svg" alt="Browser, Python service, Azure SQL, inference, Crossref and Azure deployment architecture" width="1200" height="610" />
+        <figcaption>React frontend and Python API on Azure App Service, Azure SQL through managed identity, GitHub Actions deploy and smoke tests.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="track-map" aria-labelledby="map-title">
+    <SectionHeading id="map-title" eyebrow="Track → capstone" title="Where every module <em>landed</em>." />
+    <ol class="track-map">
+      {
+        modules.map((m, i) => (
+          <li class="reveal" style={`--d:${(i % 5) * 60}ms`}>
+            <a class="glass spot" href={`/modules/${m.id}`}>
+              <span class="module-icon"><Icon name={m.data.icon} size={18} /></span>
+              <strong>{m.data.title}</strong>
+              <p>{m.data.capstone}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="team-title">
+    <TeamFlipDeck headingId="team-title" />
+  </section>
+</Base>

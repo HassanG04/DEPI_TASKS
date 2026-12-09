@@ -1,0 +1,43 @@
+---
+// Animated Bronze → Silver → Gold flow. Dots travel along the SVG paths with CSS offset-path.
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const sources = ['Kepler & TESS', 'MAST photometry', 'Satellite pairs', 'Research papers'];
+const consumers = ['Exoplanet Explorer', 'Earth Observation', 'Ask NVIP', 'Analytics'];
+const dotDelays = [0, 0.9, 1.8, 2.7];
+---
+
+<figure class={`medallion ${compact ? 'is-compact' : ''}`}>
+  <div class="medallion-grid">
+    <ul class="medallion-col medallion-sources" aria-label="Sources">
+      {sources.map((s) => <li>{s}</li>)}
+    </ul>
+
+    <div class="medallion-stage" role="img" aria-label="Data flows from sources through Bronze, Silver and Gold layers to platform consumers">
+      <svg class="medallion-lines" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="medGrad" x1="0" x2="1">
+            <stop offset="0" stop-color="#C7864B" />
+            <stop offset=".5" stop-color="#C9C3D9" />
+            <stop offset="1" stop-color="#F2C94C" />
+          </linearGradient>
+        </defs>
+        <path d="M0 60 H600" class="med-path" />
+      </svg>
+      <div class="medallion-layers">
+        <div class="layer layer-bronze"><span>Bronze</span><small>raw + provenance</small></div>
+        <div class="layer layer-silver"><span>Silver</span><small>validated + standardized</small></div>
+        <div class="layer layer-gold"><span>Gold</span><small>consumer releases</small></div>
+      </div>
+      <div class="med-dots" aria-hidden="true">
+        {dotDelays.map((d) => <span class="med-dot" style={`--delay:${d}s`} />)}
+      </div>
+    </div>
+
+    <ul class="medallion-col medallion-consumers" aria-label="Consumers">
+      {consumers.map((s) => <li>{s}</li>)}
+    </ul>
+  </div>
+</figure>

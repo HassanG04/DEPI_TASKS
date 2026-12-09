@@ -1,0 +1,24 @@
+---
+import { techStack } from '../data/site';
+const half = Math.ceil(techStack.length / 2);
+const rows = [techStack.slice(0, half), techStack.slice(half)];
+---
+
+<section class="marquee-section" aria-label="Technologies used across the track">
+  {
+    rows.map((row, r) => (
+      <div class={`marquee ${r === 1 ? 'marquee-reverse' : ''}`}>
+        <ul class="marquee-track">
+          {row.map((tech) => (
+            <li>{tech}</li>
+          ))}
+        </ul>
+        <ul class="marquee-track" aria-hidden="true">
+          {row.map((tech) => (
+            <li>{tech}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</section>

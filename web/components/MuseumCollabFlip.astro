@@ -1,0 +1,99 @@
+---
+import Icon from './Icon.astro';
+import LinkedInIdCard from './LinkedInIdCard.astro';
+import SectionHeading from './SectionHeading.astro';
+import { museumCollab } from '../data/site';
+---
+
+<section class="section collab-section" id="collaborations" aria-labelledby="collab-title">
+  <SectionHeading
+    id="collab-title"
+    eyebrow="Cross-team collaboration in DEPI"
+    title="Also helped build <em>Udjat</em>."
+    lead={museumCollab.summary}
+  />
+
+  <div class="udjat-stack" data-team-deck>
+    <div class="collab-banner glass spot reveal">
+      <div class="collab-banner-copy">
+        <span class="badge-complete"><Icon name="sparkles" size={13} /> {museumCollab.badge}</span>
+        <h3>{museumCollab.title} · <em>{museumCollab.subtitle}</em></h3>
+        <p class="collab-contribution">{museumCollab.myContribution}</p>
+        <ul class="tag-list">
+          {museumCollab.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      </div>
+      <div class="collab-banner-actions">
+        <a class="button button-primary magnetic" href={museumCollab.live} target="_blank" rel="noopener noreferrer">
+          <span>Visit Udjat live</span><Icon name="external" size={16} />
+        </a>
+        <a class="button button-ghost magnetic" href={museumCollab.repo} target="_blank" rel="noopener noreferrer">
+          <Icon name="github" size={17} /><span>Repository</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="flip-card udjat-flip-card reveal" data-flip-card>
+      <div class="flip-card-inner">
+        <div class="flip-card-face flip-card-front media-flip-front">
+          <img
+            class="flip-card-image photo-cover"
+            src={museumCollab.image}
+            alt="Udjat: Egypt's Museums, One Journey — Great Pyramids of Giza"
+            width="1280"
+            height="720"
+          />
+          <div class="media-flip-scrim">
+            <span class="team-front-tag">Udjat · Habiba, Hassan &amp; Seif</span>
+            <strong>{museumCollab.subtitle}</strong>
+            <small>Click or drag a corner to flip for Habiba, Hassan &amp; Seif's LinkedIn ID cards</small>
+          </div>
+          <button
+            class="flip-card-hit-area"
+            type="button"
+            data-flip-toggle
+            aria-expanded="false"
+            aria-label="Flip Udjat card to view Habiba Khaled, Hassan Gebril, and Seif el Deen's LinkedIn ID cards"
+          ></button>
+          <span class="flip-card-prompt" aria-hidden="true">
+            <Icon name="rotate" size={15} />
+            <span>Meet the contributors</span>
+          </span>
+          <div class="flip-corner tl" data-grab="tl" aria-hidden="true"></div>
+          <div class="flip-corner tr" data-grab="tr" aria-hidden="true"></div>
+          <div class="flip-corner bl" data-grab="bl" aria-hidden="true"></div>
+          <div class="flip-corner br" data-grab="br" aria-hidden="true"></div>
+        </div>
+
+        <div class="flip-card-face flip-card-back profile-id-back" aria-hidden="true" inert>
+          <span class="sr-only">Udjat LinkedIn ID cards for Habiba Khaled Hassan, Hassan Gebril, and Seif el Deen</span>
+          <div class="profile-id-grid udjat-id-grid" data-profile-deck>
+            {
+              museumCollab.team.map((member, index) => (
+                <LinkedInIdCard person={member} current={index === 0} />
+              ))
+            }
+          </div>
+          <div class="flip-corner tl" data-grab="tl" aria-hidden="true"></div>
+          <div class="flip-corner tr" data-grab="tr" aria-hidden="true"></div>
+          <div class="flip-corner bl" data-grab="bl" aria-hidden="true"></div>
+          <div class="flip-corner br" data-grab="br" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <button type="button" hidden class="profile-return" aria-label="Show the Udjat photo">
+        <Icon name="x" size={16} />
+      </button>
+    </div>
+
+    <div class="teammate-choices" role="group" aria-label="Choose an Udjat LinkedIn ID card">
+      {
+        museumCollab.team.map((member, index) => (
+          <button type="button" data-teammate={index} aria-pressed={index === 0 ? 'true' : 'false'}>
+            {member.shortName}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>

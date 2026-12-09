@@ -1,0 +1,14 @@
+---
+interface Props {
+  level: 'coursework' | 'practice' | 'engineered' | 'production';
+}
+const { level } = Astro.props;
+const labels = {
+  coursework: 'Coursework',
+  practice: 'Practice',
+  engineered: 'Engineered',
+  production: 'Production',
+};
+---
+
+<span class={`maturity maturity-${level}`}><i aria-hidden="true"></i>{labels[level]}</span>

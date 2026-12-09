@@ -1,0 +1,61 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import MaturityBadge from '../../components/MaturityBadge.astro';
+import CodeWindow from '../../components/CodeWindow.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<Base title={d.title} description={d.summary}>
+  <article class="detail">
+    <header class="detail-hero">
+      <nav class="breadcrumb intro" style="--i:0" aria-label="Breadcrumb">
+        <a href="/#projects"><Icon name="arrow-left" size={15} /> Projects</a>
+      </nav>
+      <div class="project-kicker intro" style="--i:1">
+        {d.kicker.map((k) => <span>{k}</span>)}
+        <MaturityBadge level={d.maturity} />
+      </div>
+      <h1 class="detail-title" transition:name={`project-${entry.id}`}>{d.title}</h1>
+      <p class="detail-lead intro" style="--i:3">{d.summary}</p>
+      <ol class="flow-chips intro" style="--i:4" aria-label="Flow">
+        {d.flow.map((s) => <li>{s}</li>)}
+      </ol>
+    </header>
+
+    <div class="detail-grid">
+      <div class="detail-main">
+        <section class="prose glass reveal">
+          <Content />
+        </section>
+      </div>
+      <aside class="detail-side">
+        {d.code && <div class="reveal"><CodeWindow {...d.code} /></div>}
+        <section class="glass detail-block reveal" aria-labelledby="src-h">
+          <h2 id="src-h">Source files</h2>
+          <ul class="evidence-list">
+            {
+              d.links.map((l) => (
+                <li>
+                  <a href={l.href} {...(l.href.startsWith('/evidence/') ? { download: '' } : {})}>
+                    <Icon name="file" size={16} />
+                    <span>{l.label}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </article>
+</Base>

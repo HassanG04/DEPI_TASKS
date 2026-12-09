@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page not found" description="This page drifted out of orbit.">
+  <section class="not-found">
+    <p class="nf-code intro" style="--i:0">404</p>
+    <h1 class="intro" style="--i:1">This page drifted out of orbit.</h1>
+    <p class="detail-lead intro" style="--i:2">The link may be outdated. The curriculum and the capstone are still where you left them.</p>
+    <div class="hero-actions intro" style="--i:3">
+      <a class="button button-primary magnetic" href="/"><Icon name="arrow-left" size={18} /><span>Back home</span></a>
+      <a class="button button-ghost magnetic" href="/capstone"><span>Capstone</span><Icon name="orbit" size={18} /></a>
+    </div>
+  </section>
+</Base>

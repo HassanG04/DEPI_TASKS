@@ -1,0 +1,130 @@
+/* ==========================================================================
+   DEPI Design Tokens — Purple + Black (Dark) / Purple + White (Light)
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Core surfaces — obsidian violet & deep black */
+  --bg: #07040d;
+  --bg-soft: #0e0819;
+  --bg-elevated: #140b24;
+  --surface: rgba(24, 14, 42, 0.72);
+  --surface-hover: rgba(33, 19, 58, 0.84);
+  --surface-strong: #140b24;
+  --header-bg: rgba(7, 4, 13, 0.64);
+  --header-bg-scrolled: rgba(10, 5, 20, 0.86);
+
+  /* Ink */
+  --text: #f4effc;
+  --text-strong: #ffffff;
+  --muted: #b0a2c9;
+  --subtle: #7f6e9e;
+
+  /* Borders & glows */
+  --line: rgba(167, 139, 250, 0.16);
+  --line-strong: rgba(192, 132, 252, 0.34);
+  --spot: rgba(168, 85, 247, 0.22);
+  --spot-border: rgba(232, 121, 249, 0.55);
+  --shadow: 0 24px 72px rgba(2, 0, 8, 0.65);
+  --shadow-sm: 0 10px 30px rgba(2, 0, 8, 0.42);
+
+  /* Brand purple palette */
+  --primary: #8b5cf6;
+  --primary-strong: #a78bfa;
+  --primary-deep: #6d28d9;
+  --accent: #c084fc;
+  --accent-hot: #e879f9;
+  --accent-soft: #f0abfc;
+  --on-primary: #ffffff;
+
+  /* Semantic — Emerald Green */
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: rgba(52, 211, 153, 0.4);
+
+  /* Medallion tones */
+  --bronze: #d99b66;
+  --silver: #d4cee6;
+  --gold: #f6ce55;
+
+  /* Gradients */
+  --grad-brand: linear-gradient(120deg, #a78bfa 0%, #c084fc 48%, #f0abfc 100%);
+  --grad-btn: linear-gradient(135deg, #7c3aed 0%, #9333ea 55%, #c026d3 100%);
+  --grad-ring: linear-gradient(90deg, #7c3aed, #a855f7, #e879f9);
+  --grad-border: linear-gradient(135deg, rgba(167, 139, 250, 0.42), rgba(232, 121, 249, 0.16) 50%, rgba(139, 92, 246, 0.08));
+
+  /* Code surface (always dark editorial terminal) */
+  --code-bg: #0c0716;
+  --code-head: #140b24;
+  --code-border: rgba(167, 139, 250, 0.22);
+  --code-text: #ede6fa;
+
+  /* Typography */
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Layout & motion */
+  --header: 76px;
+  --header-scrolled: 64px;
+  --container: 1200px;
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+
+  /* Core surfaces — lavender white & crisp white */
+  --bg: #fbf9ff;
+  --bg-soft: #f3eefe;
+  --bg-elevated: #ffffff;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-hover: rgba(255, 255, 255, 0.98);
+  --surface-strong: #ffffff;
+  --header-bg: rgba(251, 249, 255, 0.72);
+  --header-bg-scrolled: rgba(251, 249, 255, 0.92);
+
+  /* Ink (WCAG AA/AAA verified on #FBF9FF and #FFFFFF) */
+  --text: #1a1028;
+  --text-strong: #0e0619;
+  --muted: #554470;
+  --subtle: #71608c;
+
+  /* Borders & glows */
+  --line: rgba(109, 40, 217, 0.14);
+  --line-strong: rgba(109, 40, 217, 0.32);
+  --spot: rgba(124, 58, 237, 0.1);
+  --spot-border: rgba(147, 51, 234, 0.48);
+  --shadow: 0 24px 60px rgba(76, 29, 149, 0.11);
+  --shadow-sm: 0 10px 26px rgba(76, 29, 149, 0.08);
+
+  /* Brand purple palette tuned for white */
+  --primary: #6d28d9;
+  --primary-strong: #5b21b6;
+  --primary-deep: #4c1d95;
+  --accent: #9333ea;
+  --accent-hot: #c026d3;
+  --accent-soft: #a855f7;
+  --on-primary: #ffffff;
+
+  /* Semantic — Emerald Green */
+  --success: #047857;
+  --success-bg: rgba(16, 185, 129, 0.12);
+  --success-border: rgba(5, 150, 105, 0.36);
+
+  /* Medallion tones readable on white */
+  --bronze: #a15c27;
+  --silver: #5b5272;
+  --gold: #a16207;
+
+  /* Gradients */
+  --grad-brand: linear-gradient(120deg, #5b21b6 0%, #9333ea 52%, #c026d3 100%);
+  --grad-btn: linear-gradient(135deg, #5b21b6 0%, #7c3aed 52%, #a21caf 100%);
+  --grad-ring: linear-gradient(90deg, #5b21b6, #9333ea, #c026d3);
+  --grad-border: linear-gradient(135deg, rgba(109, 40, 217, 0.28), rgba(192, 38, 211, 0.16) 50%, rgba(109, 40, 217, 0.06));
+}

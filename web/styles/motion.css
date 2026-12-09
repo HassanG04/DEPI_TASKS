@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Motion System, Keyframes & View Transitions (Always Animated)
+   ========================================================================== */
+
+/* Progressive reveal — never hides content when JS is disabled */
+html.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.72s var(--ease-out) var(--d, 0ms),
+    transform 0.72s var(--ease-out) var(--d, 0ms);
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Circular theme reveal via View Transitions API */
+html.theme-transition::view-transition-old(root),
+html.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-transition::view-transition-new(root) {
+  animation: themeCircle 0.58s var(--ease-out) both;
+}
+
+@keyframes themeCircle {
+  from {
+    clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+/* Aurora drift */
+@keyframes auroraDrift1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(6%, 8%, 0) scale(1.12);
+  }
+}
+
+@keyframes auroraDrift2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-7%, 5%, 0) scale(1.08);
+  }
+}
+
+@keyframes auroraDrift3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(5%, -6%, 0) scale(1.1);
+  }
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scrollBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(10px);
+    opacity: 0.35;
+  }
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(-100% - 12px), 0, 0);
+  }
+}
+
+@keyframes chipFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes medallionTravel {
+  0% {
+    left: 2%;
+    opacity: 0;
+    background: var(--bronze);
+    color: var(--bronze);
+    transform: scale(0.7);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  48% {
+    background: var(--silver);
+    color: var(--silver);
+  }
+  88% {
+    opacity: 1;
+    background: var(--gold);
+    color: var(--gold);
+    transform: scale(1);
+  }
+  100% {
+    left: 97%;
+    opacity: 0;
+    background: var(--gold);
+    color: var(--gold);
+    transform: scale(0.7);
+  }
+}
+
+@keyframes profileBadgePulse {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+/* Space NVIP glow & meteor streak */
+@keyframes nvipGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 22px rgba(168, 85, 247, 0.48));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 38px rgba(232, 121, 249, 0.72));
+    transform: scale(1.02);
+  }
+}
+
+@keyframes shootingStreak {
+  0%,
+  72% {
+    transform: translate3d(-120px, -60px, 0) rotate(24deg) scaleX(0.2);
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  92% {
+    transform: translate3d(520px, 240px, 0) rotate(24deg) scaleX(1);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}

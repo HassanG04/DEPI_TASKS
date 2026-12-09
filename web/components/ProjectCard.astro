@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import CodeWindow from './CodeWindow.astro';
+import MaturityBadge from './MaturityBadge.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index: number;
+}
+const { project, index } = Astro.props;
+const d = project.data;
+---
+
+<article class={`project-card glass spot reveal ${index % 2 ? 'is-flipped' : ''}`}>
+  <div class="project-copy">
+    <div class="project-kicker">
+      {d.kicker.map((k) => <span>{k}</span>)}
+      <MaturityBadge level={d.maturity} />
+    </div>
+    <h3 transition:name={`project-${project.id}`}>{d.title}</h3>
+    <p>{d.summary}</p>
+    <ol class="flow-chips" aria-label={`${d.title} flow`}>
+      {d.flow.map((step) => <li>{step}</li>)}
+    </ol>
+    <a class="text-link" href={`/projects/${project.id}`}>Read the case study <Icon name="arrow" size={16} /></a>
+  </div>
+  {d.code && <CodeWindow {...d.code} />}
+</article>

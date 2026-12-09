@@ -1,0 +1,94 @@
+---
+import Icon from './Icon.astro';
+import LinkedInIdCard from './LinkedInIdCard.astro';
+import SectionHeading from './SectionHeading.astro';
+import { specialThanks } from '../data/site';
+---
+
+<section class="section thanks-section" id="thanks" aria-labelledby="thanks-title">
+  <SectionHeading
+    id="thanks-title"
+    eyebrow={specialThanks.eyebrow}
+    title={specialThanks.title}
+    lead={specialThanks.lead}
+  />
+
+  <div class="thanks-grid">
+    <!-- Instructor tribute + 3D flip card to Eng. Mohamed Hamed's LinkedIn ID -->
+    <article class="thanks-card glass spot reveal">
+      <div class="flip-card thanks-flip-card" data-flip-card>
+        <div class="flip-card-inner">
+          <div class="flip-card-face flip-card-front media-flip-front">
+            <img
+              class="flip-card-image photo-cover photo-top"
+              src={specialThanks.instructor.photo}
+              alt="Hassan Gebril with DEPI Data Engineering instructor Eng. Mohamed Hamed"
+              width="960"
+              height="1280"
+            />
+            <div class="media-flip-scrim">
+              <span class="team-front-tag">Special Thanks · Instructor</span>
+              <strong>{specialThanks.instructor.profile.name}</strong>
+              <small>Click or drag a corner for LinkedIn ID card</small>
+            </div>
+            <button
+              class="flip-card-hit-area"
+              type="button"
+              data-flip-toggle
+              aria-expanded="false"
+              aria-label="Flip instructor photo to view Eng. Mohamed Hamed's LinkedIn ID card"
+            ></button>
+            <span class="flip-card-prompt" aria-hidden="true">
+              <Icon name="rotate" size={15} />
+              <span>Instructor ID</span>
+            </span>
+            <div class="flip-corner tl" data-grab="tl" aria-hidden="true"></div>
+            <div class="flip-corner tr" data-grab="tr" aria-hidden="true"></div>
+            <div class="flip-corner bl" data-grab="bl" aria-hidden="true"></div>
+            <div class="flip-corner br" data-grab="br" aria-hidden="true"></div>
+          </div>
+
+          <div class="flip-card-face flip-card-back profile-id-back solo-id-back" aria-hidden="true" inert>
+            <LinkedInIdCard person={specialThanks.instructor.profile} current standalone />
+            <div class="flip-corner tl" data-grab="tl" aria-hidden="true"></div>
+            <div class="flip-corner tr" data-grab="tr" aria-hidden="true"></div>
+            <div class="flip-corner bl" data-grab="bl" aria-hidden="true"></div>
+            <div class="flip-corner br" data-grab="br" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <button type="button" hidden class="profile-return" aria-label="Show photo with Eng. Mohamed Hamed">
+          <Icon name="x" size={16} />
+        </button>
+      </div>
+
+      <div class="thanks-copy">
+        <span class="badge-complete"><Icon name="award" size={13} /> Mentor & Supervisor</span>
+        <h3>Thank you, {specialThanks.instructor.profile.name}</h3>
+        <p>{specialThanks.instructor.note}</p>
+      </div>
+    </article>
+
+    <!-- Fabulous DEPI Group tribute -->
+    <article class="thanks-card glass spot reveal" style="--d:90ms">
+      <div class="thanks-photo-frame">
+        <img
+          src={specialThanks.group.photo}
+          alt="DEPI Microsoft Data Engineering Round 5 group gathered together smiling"
+          width="1280"
+          height="960"
+        />
+        <div class="media-flip-scrim">
+          <span class="team-front-tag">{specialThanks.group.cohort}</span>
+          <strong>{specialThanks.group.title}</strong>
+        </div>
+      </div>
+
+      <div class="thanks-copy">
+        <span class="badge-complete"><Icon name="users" size={13} /> Fabulous Cohort</span>
+        <h3>To everyone in our DEPI group</h3>
+        <p>{specialThanks.group.note}</p>
+      </div>
+    </article>
+  </div>
+</section>

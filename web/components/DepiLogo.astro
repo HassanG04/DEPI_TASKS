@@ -1,0 +1,25 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+  alt?: string;
+}
+const { size = 84, class: className = '', alt = 'Digital Egypt Pioneers Initiative (DEPI) logo' } = Astro.props;
+---
+
+<span class={`depi-logo-wrap ${className}`}>
+  <img
+    class="depi-logo depi-logo-dark"
+    src="/images/depi-dark.png"
+    alt={alt}
+    width={size}
+    height={size}
+  />
+  <img
+    class="depi-logo depi-logo-light"
+    src="/images/depi-light.png"
+    alt={alt}
+    width={size}
+    height={size}
+  />
+</span>

@@ -1,0 +1,190 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import TechMarquee from '../components/TechMarquee.astro';
+import Curriculum from '../components/Curriculum.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import MedallionFlow from '../components/MedallionFlow.astro';
+import TeamFlipDeck from '../components/TeamFlipDeck.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import MuseumCollabFlip from '../components/MuseumCollabFlip.astro';
+import SpecialThanks from '../components/SpecialThanks.astro';
+import MaturityBadge from '../components/MaturityBadge.astro';
+import Icon from '../components/Icon.astro';
+import DepiLogo from '../components/DepiLogo.astro';
+import banner from '../assets/nvip-banner.png';
+import { capstone, capstoneLinks, museumCollab, skillGroups, site } from '../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const evidence: {
+  artifact: string;
+  module: string;
+  practised: string;
+  maturity: 'coursework' | 'practice' | 'engineered' | 'production';
+  href: string;
+}[] = [
+  { artifact: 'NVIP capstone platform', module: 'All modules', practised: 'Medallion pipelines, Azure SQL, ML + RAG serving, CI/CD to Azure', maturity: 'production', href: '/capstone' },
+  { artifact: 'Udjat museum collaboration', module: 'Frontend + AI', practised: 'NLP museum assistant, regression & forecasting models, bilingual interactive web UI', maturity: 'production', href: museumCollab.live },
+  { artifact: 'This website', module: 'Deployment', practised: 'Astro static build, content collections, CI, Vercel deployment', maturity: 'production', href: site.repo },
+  { artifact: 'Supermarket Sales ETL', module: 'Data Pipelines', practised: 'Validation, rejects, idempotency, reconciliation, CLI, pytest', maturity: 'engineered', href: '/projects/supermarket-etl' },
+  { artifact: 'Egypt Weather ETL', module: 'Advanced Python', practised: 'API ingestion, JSON → DataFrame, enrichment, secret hygiene', maturity: 'practice', href: '/projects/weather-etl' },
+  { artifact: 'Banking SQL practice', module: 'SQL & Databases', practised: 'CTEs, RANK(), joins, scalar + table-valued functions', maturity: 'practice', href: '/projects/banking-sql' },
+  { artifact: 'Supermarket pandas assignment', module: 'Advanced Python', practised: 'Profiling, cleaning, feature engineering, business analysis', maturity: 'coursework', href: '/evidence/pandas/supermarket_assignment.ipynb' },
+  { artifact: 'Python foundations', module: 'Programming Essentials', practised: 'Control flow, collections, functions, OOP', maturity: 'coursework', href: '/evidence/python/python_foundations.ipynb' },
+  { artifact: 'Flask introduction', module: 'Advanced Python', practised: 'Routes, templates, static assets', maturity: 'coursework', href: '/evidence/flask/flask_intro.ipynb' },
+];
+---
+
+<Base>
+  <Hero />
+  <TechMarquee />
+  <Curriculum />
+
+  <section class="section capstone-spotlight" id="capstone" aria-labelledby="capstone-title">
+    <div class="spotlight-grid">
+      <div class="spotlight-copy">
+        <SectionHeading
+          id="capstone-title"
+          eyebrow="Capstone · NVIP"
+          title={`${capstone.tagline.replace('Into discovery.', '<em>Into discovery.</em>')}`}
+          lead={capstone.summary}
+        />
+        <div class="hero-actions reveal">
+          <a class="button button-primary magnetic" href="/capstone"><span>Capstone deep dive</span><Icon name="arrow" size={18} /></a>
+          <a class="button button-ghost magnetic" href={capstoneLinks.live} target="_blank" rel="noopener noreferrer"><span>Live platform</span><Icon name="external" size={16} /></a>
+        </div>
+      </div>
+      <div class="spotlight-media reveal">
+        <div class="media-frame" data-parallax>
+          <Image src={banner} alt="NVIP banner showing Saturn with the tagline Beyond observation, into discovery" widths={[600, 1000, 1400]} sizes="(min-width: 1000px) 50vw, 100vw" loading="lazy" />
+        </div>
+        <span class="float-chip chip-1"><Icon name="cloud" size={14} /> Azure App Service</span>
+        <span class="float-chip chip-2"><Icon name="database" size={14} /> Azure SQL</span>
+        <span class="float-chip chip-3"><Icon name="sparkles" size={14} /> ONNX + RAG</span>
+      </div>
+    </div>
+
+    <div class="reveal"><MedallionFlow /></div>
+
+    <div class="workspace-grid">
+      {
+        capstone.workspaces.map((w, i) => (
+          <article class="workspace-card glass spot reveal" style={`--d:${i * 80}ms`}>
+            <span class="module-icon"><Icon name={w.icon} size={20} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="home-team-title">
+    <TeamFlipDeck headingId="home-team-title" />
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <SectionHeading
+      id="projects-title"
+      eyebrow="Selected projects"
+      title="Assignments that became <em>engineered</em> work."
+      lead="Each project keeps the original learning artifact, states its limits, and shows what was engineered on top."
+    />
+    <div class="project-list">
+      {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+    </div>
+  </section>
+
+  <MuseumCollabFlip />
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <SectionHeading
+      id="skills-title"
+      eyebrow="Skills matrix"
+      title="What I can do <em>after</em> the track."
+      lead="Grouped by where they sit in a data platform, not by the module that introduced them."
+    />
+    <div class="skill-grid">
+      {
+        skillGroups.map((group, i) => (
+          <article class="skill-card glass spot reveal" style={`--d:${i * 70}ms`}>
+            <span class="module-icon"><Icon name={group.icon} size={20} /></span>
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li><Icon name="check" size={14} /> {item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" id="evidence" aria-labelledby="evidence-title">
+    <SectionHeading
+      id="evidence-title"
+      eyebrow="Evidence map"
+      title="Claims tied to <em>artifacts</em>."
+      lead="Maturity is stated honestly: coursework stays coursework, and production means deployed and verified."
+    />
+    <div class="evidence-wrap glass reveal">
+      <table class="evidence-table">
+        <thead>
+          <tr><th scope="col">Artifact</th><th scope="col">Area</th><th scope="col">What it demonstrates</th><th scope="col">Maturity</th></tr>
+        </thead>
+        <tbody>
+          {
+            evidence.map((row) => (
+              <tr>
+                <th scope="row">
+                  <a href={row.href} {...(row.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                    {row.artifact} <Icon name={row.href.startsWith('http') ? 'external' : 'arrow'} size={14} />
+                  </a>
+                </th>
+                <td>{row.module}</td>
+                <td>{row.practised}</td>
+                <td><MaturityBadge level={row.maturity} /></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <SpecialThanks />
+
+  <section class="section credentials" id="credentials" aria-labelledby="credentials-title">
+    <div class="credential-card glass spot reveal">
+      <div class="credential-seal">
+        <DepiLogo size={92} />
+      </div>
+      <div class="credential-body">
+        <p class="eyebrow"><span aria-hidden="true"></span>Programme completion</p>
+        <h2 id="credentials-title">{site.program}<br /><em>{site.track}</em></h2>
+        <dl class="credential-meta">
+          <div><dt>Cohort</dt><dd>{site.round}</dd></div>
+          <div><dt>Group</dt><dd>{site.group}</dd></div>
+          <div><dt>Instructor</dt><dd>{site.instructor}</dd></div>
+          <div><dt>Status</dt><dd class="ok"><Icon name="check" size={14} /> Completed</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <aside class="next-card glass reveal" aria-labelledby="next-title">
+      <span class="module-icon"><Icon name="compass" size={20} /></span>
+      <div>
+        <p class="eyebrow"><span aria-hidden="true"></span>What's next</p>
+        <h3 id="next-title">Egypt Weather Forecasting</h3>
+        <p>
+          The weather ingestion notebook will seed a separate repository with historical ingestion, time-aware validation,
+          forecast models served through an API, and a dedicated dashboard.
+        </p>
+      </div>
+    </aside>
+  </section>
+</Base>

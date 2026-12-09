@@ -1,0 +1,120 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import MaturityBadge from '../../components/MaturityBadge.astro';
+import { phases } from '../../data/site';
+
+export async function getStaticPaths() {
+  const modules = (await getCollection('modules'))
+    .filter((m) => m.data.phase !== 'capstone')
+    .sort((a, b) => a.data.order - b.data.order);
+  return modules.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: modules[i - 1] ?? null, next: modules[i + 1] ?? null },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const phase = phases.find((p) => p.id === d.phase)!;
+const isExternal = (href: string) => href.startsWith('http');
+const isFile = (href: string) => href.startsWith('/evidence/');
+---
+
+<Base title={d.title} description={d.summary}>
+  <article class="detail">
+    <header class="detail-hero">
+      <nav class="breadcrumb intro" style="--i:0" aria-label="Breadcrumb">
+        <a href="/#curriculum"><Icon name="arrow-left" size={15} /> Curriculum</a>
+        <span aria-hidden="true">/</span>
+        <span>{phase.title}</span>
+      </nav>
+      <div class="detail-badges intro" style="--i:1">
+        <span class="module-icon lg"><Icon name={d.icon} size={26} /></span>
+        <span class="badge-complete"><Icon name="check" size={13} /> Completed</span>
+      </div>
+      <h1 class="detail-title" transition:name={`title-${entry.id}`}>{d.title}</h1>
+      <p class="detail-lead intro" style="--i:3">{d.summary}</p>
+    </header>
+
+    <div class="detail-grid">
+      <div class="detail-main">
+        <section class="prose glass reveal" aria-labelledby="learned">
+          <h2 id="learned">What I learned</h2>
+          <Content />
+        </section>
+
+        <section class="glass detail-block reveal" aria-labelledby="skills-h">
+          <h2 id="skills-h">Skills</h2>
+          <ul class="check-list">
+            {d.skills.map((s) => <li><Icon name="check" size={15} /> {s}</li>)}
+          </ul>
+        </section>
+
+        <section class="capstone-link-card glass spot reveal" aria-labelledby="cap-h">
+          <span class="module-icon"><Icon name="orbit" size={20} /></span>
+          <div>
+            <h2 id="cap-h">Where it shows up in the capstone</h2>
+            <p>{d.capstone}</p>
+            <a class="text-link" href="/capstone">Open the NVIP capstone <Icon name="arrow" size={16} /></a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="detail-side">
+        <section class="glass detail-block reveal" aria-labelledby="tools-h">
+          <h2 id="tools-h">Tools</h2>
+          <ul class="tag-list">{d.tools.map((t) => <li>{t}</li>)}</ul>
+        </section>
+
+        <section class="glass detail-block reveal" aria-labelledby="ev-h">
+          <h2 id="ev-h">Evidence</h2>
+          <ul class="evidence-list">
+            {
+              d.evidence.map((e) => (
+                <li>
+                  <a
+                    href={e.href}
+                    {...(isExternal(e.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    {...(isFile(e.href) ? { download: '' } : {})}
+                  >
+                    <Icon name={isFile(e.href) ? 'file' : isExternal(e.href) ? 'external' : 'arrow'} size={16} />
+                    <span>{e.label}</span>
+                  </a>
+                  <MaturityBadge level={e.maturity} />
+                  {e.note && <p>{e.note}</p>}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <nav class="pager" aria-label="Module navigation">
+      {
+        prev ? (
+          <a class="pager-link glass spot" href={`/modules/${prev.id}`}>
+            <small><Icon name="arrow-left" size={14} /> Previous</small>
+            <strong>{prev.data.title}</strong>
+          </a>
+        ) : <span />
+      }
+      {
+        next ? (
+          <a class="pager-link glass spot is-next" href={`/modules/${next.id}`}>
+            <small>Next <Icon name="arrow" size={14} /></small>
+            <strong>{next.data.title}</strong>
+          </a>
+        ) : (
+          <a class="pager-link glass spot is-next" href="/capstone">
+            <small>Finale <Icon name="arrow" size={14} /></small>
+            <strong>Capstone: NVIP</strong>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</Base>

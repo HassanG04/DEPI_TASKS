@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import LinkedInIdCard from './LinkedInIdCard.astro';
+import SpaceScene from './SpaceScene.astro';
+import { capstone, site } from '../data/site';
+
+interface Props {
+  headingId?: string;
+}
+
+const { headingId = 'team-title' } = Astro.props;
+---
+
+<div class="team-deck reveal" data-team-deck>
+  <div class="team-deck-head">
+    <p class="eyebrow"><span aria-hidden="true"></span>Team {site.group}</p>
+    <h2 id={headingId}>Built by five, <em>together</em>.</h2>
+    <p class="section-lead">
+      Supervised by {site.instructor}. Click the NVIP space card or drag any corner to flip it and open each teammate's blue LinkedIn ID card.
+    </p>
+  </div>
+
+  <div class="flip-card team-flip-card" data-flip-card>
+    <div class="flip-card-inner">
+      <!-- Front face: Real-time Three.js 3D Planets + Space (Dark Purple / Light Blue Space) + Centered NVIP -->
+      <div class="flip-card-face flip-card-front team-flip-front space-stage">
+        <SpaceScene variant="full" />
+
+        <div class="team-front-kicker">
+          <span class="badge-complete"><Icon name="users" size={13} /> NVIP Crew</span>
+          <span class="team-front-tag">DEPI {site.round} · {site.group}</span>
+        </div>
+
+        <p class="team-front-hint">Click anywhere or drag a purple corner to flip for the crew's LinkedIn ID cards</p>
+
+        <button
+          class="flip-card-hit-area"
+          type="button"
+          data-flip-toggle
+          aria-expanded="false"
+          aria-label="Flip NVIP space card to view team LinkedIn ID cards"
+        ></button>
+        <span class="flip-card-prompt" aria-hidden="true">
+          <Icon name="rotate" size={15} />
+          <span>Meet the team</span>
+        </span>
+        <div class="flip-corner tl" data-grab="tl" aria-hidden="true"></div>
+        <div class="flip-corner tr" data-grab="tr" aria-hidden="true"></div>
+        <div class="flip-corner bl" data-grab="bl" aria-hidden="true"></div>
+        <div class="flip-corner br" data-grab="br" aria-hidden="true"></div>
+      </div>
+
+      <!-- Back face: Enlarged vertical blue LinkedIn ID cards (3 over 2) -->
+      <div class="flip-card-face flip-card-back profile-id-back" aria-hidden="true" inert>
+        <span class="sr-only">NVIP team LinkedIn ID cards</span>
+        <div class="profile-id-grid" data-profile-deck>
+          {
+            capstone.team.map((member, index) => (
+              <LinkedInIdCard person={member} current={index === 2} />
+            ))
+          }
+        </div>
+        <div class="flip-corner tl" data-grab="tl" aria-hidden="true"></div>
+        <div class="flip-corner tr" data-grab="tr" aria-hidden="true"></div>
+        <div class="flip-corner bl" data-grab="bl" aria-hidden="true"></div>
+        <div class="flip-corner br" data-grab="br" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <button type="button" hidden class="profile-return" aria-label="Show the NVIP space card">
+      <Icon name="x" size={16} />
+    </button>
+  </div>
+
+  <!-- Mobile teammate switcher shown when card is flipped on small screens -->
+  <div class="teammate-choices" role="group" aria-label="Choose a teammate ID card">
+    {
+      capstone.team.map((member, index) => (
+        <button type="button" data-teammate={index} aria-pressed={index === 2 ? 'true' : 'false'}>
+          {member.shortName}
+        </button>
+      ))
+    }
+  </div>
+</div>

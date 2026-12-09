@@ -1,0 +1,40 @@
+---
+interface Props {
+  variant?: 'full' | 'compact';
+  showMotto?: boolean;
+}
+
+const { variant = 'full', showMotto = variant === 'full' } = Astro.props;
+const gradId = `nvipArc-${variant}-${Math.random().toString(36).slice(2, 7)}`;
+---
+
+<div class={`space-canvas-wrap is-${variant}`} aria-hidden="true">
+  <canvas class="space-canvas" data-space-canvas data-variant={variant}></canvas>
+  <span class="shooting-star st-1"></span>
+  <span class="shooting-star st-2"></span>
+  <div class="nvip-core">
+    <svg class="nvip-swoosh" viewBox="0 0 360 150" fill="none">
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0" />
+          <stop offset="35%" stop-color="#C084FC" stop-opacity="0.92" />
+          <stop offset="70%" stop-color="#38BDF8" stop-opacity="1" />
+          <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <ellipse
+        cx="180"
+        cy="76"
+        rx="164"
+        ry="44"
+        transform="rotate(-14 180 76)"
+        stroke={`url(#${gradId})`}
+        stroke-width="2.5"
+      />
+      <circle cx="300" cy="39" r="4.5" fill="#E0F2FE" />
+    </svg>
+    <strong class="nvip-wordmark">NVIP</strong>
+    <span class="nvip-sub">NASA Visual Intelligence Platform</span>
+    {showMotto && <em class="nvip-motto">Beyond observation. Into discovery.</em>}
+  </div>
+</div>

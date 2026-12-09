@@ -1,0 +1,98 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/sections.css';
+import '../styles/motion.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description = site.description, image = '/og-image.png' } = Astro.props;
+const pageTitle = title ? `${title} · ${site.shortTitle}` : site.title;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
+const ogImage = new URL(image, site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.author,
+  url: site.url,
+  sameAs: [site.github],
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    name: `${site.program}: ${site.track}`,
+    credentialCategory: 'Training program completion',
+    recognizedBy: { '@type': 'Organization', name: site.program },
+  },
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.author} />
+    <meta name="theme-color" content="#07040D" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FBF9FF" media="(prefers-color-scheme: light)" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      (() => {
+        const apply = (doc) => {
+          const saved = localStorage.getItem('depi-theme');
+          const preferred = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          doc.documentElement.dataset.theme = saved || preferred;
+          doc.documentElement.dataset.motion = 'full';
+          doc.documentElement.classList.add('js');
+        };
+        apply(document);
+        document.addEventListener('astro:before-swap', (event) => apply(event.newDocument));
+      })();
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+    <div class="backdrop" aria-hidden="true" transition:persist="backdrop">
+      <div class="aurora">
+        <span class="aurora-blob a1"></span>
+        <span class="aurora-blob a2"></span>
+        <span class="aurora-blob a3"></span>
+      </div>
+      <div class="grid-overlay"></div>
+      <canvas id="particleCanvas"></canvas>
+    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import SpaceScene from './SpaceScene.astro';
+import { phases } from '../data/site';
+
+const modules = (await getCollection('modules')).sort((a, b) => a.data.order - b.data.order);
+const grouped = phases.map((phase) => ({
+  ...phase,
+  modules: modules.filter((m) => m.data.phase === phase.id),
+}));
+---
+
+<section class="section curriculum" id="curriculum" aria-labelledby="curriculum-title">
+  <SectionHeading
+    id="curriculum-title"
+    eyebrow="The curriculum · Track complete"
+    title="Every module, <em>completed</em> and applied."
+    lead="From prompt design and Python foundations through pipelines, Big Data, Azure, and AI — capped off by a live platform on Microsoft Azure."
+  />
+
+  <div class="timeline" id="timeline">
+    <div class="timeline-rail" aria-hidden="true">
+      <span class="timeline-fill" id="timelineFill"></span>
+    </div>
+
+    {
+      grouped.map((phase) => (
+        <div class={`phase phase-${phase.id}`} data-phase={phase.id}>
+          <div class="phase-node" aria-hidden="true">
+            <span class="node-dot">
+              <Icon name="check" size={14} />
+            </span>
+          </div>
+          <header class="phase-header reveal">
+            <h3>{phase.title}</h3>
+            <p>{phase.blurb}</p>
+          </header>
+
+          {phase.id === 'capstone' ? (
+            phase.modules.map((mod) => (
+              <a class="capstone-card glass spot reveal" href="/capstone" data-tilt>
+                <div class="capstone-card-media space-surface">
+                  <SpaceScene variant="compact" />
+                </div>
+                <div class="capstone-card-body">
+                  <div class="card-top">
+                    <span class="module-icon">
+                      <Icon name="orbit" size={20} />
+                    </span>
+                    <span class="badge-complete"><Icon name="check" size={13} /> Completed</span>
+                  </div>
+                  <h4 transition:name="title-capstone">NASA Visual Intelligence Platform</h4>
+                  <p>{mod.data.summary}</p>
+                  <ul class="tag-list">
+                    {mod.data.skills.slice(0, 4).map((s) => <li>{s}</li>)}
+                  </ul>
+                  <span class="card-link">Open the capstone <Icon name="arrow" size={16} /></span>
+                </div>
+              </a>
+            ))
+          ) : (
+            <div class="module-grid">
+              {phase.modules.map((mod, i) => (
+                <a class="module-card glass spot reveal" href={`/modules/${mod.id}`} style={`--d:${i * 90}ms`} data-tilt>
+                  <div class="card-top">
+                    <span class="module-icon">
+                      <Icon name={mod.data.icon} size={20} />
+                    </span>
+                    <span class="badge-complete">
+                      <Icon name="check" size={13} /> Completed
+                    </span>
+                  </div>
+                  <h4 transition:name={`title-${mod.id}`}>{mod.data.title}</h4>
+                  <p>{mod.data.summary}</p>
+                  <ul class="tag-list">
+                    {mod.data.skills.slice(0, 3).map((s) => (
+                      <li>{s.split(/[,(]/)[0].trim()}</li>
+                    ))}
+                  </ul>
+                  <span class="card-link">
+                    Explore module <Icon name="arrow" size={16} />
+                  </span>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</section>

@@ -198,7 +198,7 @@ export const capstone = {
         'Microsoft Data Engineering trainee focused on data pipelines, SQL, Python analytics, and translating complex technical architectures into clear engineering documentation.',
       projectPartLabel: 'Part in NVIP',
       projectPart:
-        'Authored the end-to-end architecture diagrams, project infographic, exoplanet dataset documentation, and final NVIP presentation.',
+        'Platform tester — tested NVIP workflows and authored the architecture diagrams, project infographic, exoplanet dataset docs, and final presentation.',
     },
     {
       id: 'fares-ahmed',
@@ -255,7 +255,7 @@ export const capstone = {
         'DEPI Microsoft Data Engineering trainee working across NLP, semantic retrieval, evidence-grounded language systems, and data workflows.',
       projectPartLabel: 'Part in NVIP',
       projectPart:
-        'Team Leader of NVIP — led the five-person capstone team and built the Ask NVIP Research RAG system (lexical + MiniLM retrieval, cross-encoder re-ranking, FLAN-T5 grounded answering, and citation evaluation).',
+        'Team Leader, tester & backend contributor — led the NVIP team, worked on backend services, tested platform flows, and built the Ask NVIP Research RAG system.',
       isTeamLeader: true,
     },
   ] satisfies ProfileIdCard[],
